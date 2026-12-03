@@ -6,9 +6,9 @@
  Uso:
    node importar.mjs pendientes <carpeta_clon> <hechos.json>
        Descifra los reportes completos que aún no están en la plataforma (hechos.json = {"rids":[...]})
-       y deja en /tmp/boom_import/<rid>/ las fotos .jpg y payload.json. Imprime un resumen en JSON.
+       y deja en /home/claude/boom_import/<rid>/ las fotos .jpg y payload.json. Imprime un resumen en JSON.
    node importar.mjs documento <rid> <mapa.json>
-       Arma /tmp/boom_import/<rid>/doc.json para la base de datos de la plataforma
+       Arma /home/claude/boom_import/<rid>/doc.json para la base de datos de la plataforma
        (mapa.json = {"<id foto>": "<opaque_id del archivo subido>"}).
 
  Cifrado: ECDH P-256 (llave efímera por reporte) + HKDF-SHA256 (salt = rid, info = "boom-inspector-v1") + AES-256-GCM.
@@ -18,7 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const TMP = '/tmp/boom_import';
+const TMP = process.env.BOOM_IMPORT_DIR || '/home/claude/boom_import';
 const SEV = ['Crítica', 'Alta', 'Media', 'Baja'];
 const te = new TextEncoder();
 const out = o => console.log(JSON.stringify(o, null, 1));
